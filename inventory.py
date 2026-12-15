@@ -4,9 +4,15 @@ import io
 
 
 def filter_predictions(predictions, threshold):
+    kept = []
+
     # TODO 3: Return a new list containing only predictions whose "confidence"
     # is at least threshold, in their original order, without modifying predictions.
-    raise NotImplementedError("TODO 3 · Filter the predictions in inventory.py")
+    for prediction in predictions:
+        if prediction["confidence"] >=threshold:
+            kept.append(prediction)
+    return kept
+
 
 
 def count_labels(predictions):
